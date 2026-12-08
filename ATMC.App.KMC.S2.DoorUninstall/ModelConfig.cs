@@ -49,12 +49,12 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
 
 
         [Category("USE_HANGER")]
-        public bool Use_Scan1 { get; set; } = true;
-        [Category("USE_HANGER")]
         public bool Use_Scan2 { get; set; } = true;
+        [Category("USE_HANGER")]
+        public bool Use_Scan3 { get; set; } = true;
 
         [Category("USE_HANGER")]
-        public bool Use_Scan3 { get; set; } = false;
+        public bool Use_Scan4 { get; set; } = false;
         //TODO: add more registration configs if needed 
 
         //Define registration keys
