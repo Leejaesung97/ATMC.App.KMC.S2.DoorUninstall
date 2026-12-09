@@ -18,13 +18,13 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
     [JsonSerializable]
     [TypeConverter(typeof(AbeoTypeConverter))]
     public class ModelConfig : ModelConfigBase {
-        [Category("REGISTRATION")]
-        public FastRegistrationConfig BodyReg { get; set; } = new FastRegistrationConfig();
+        //[Category("REGISTRATION")]
+        //public FastRegistrationConfig BodyReg { get; set; } = new FastRegistrationConfig();
         [Category("REGISTRATION")]
         public FastRegistrationConfig DoorReg { get; set; } = new FastRegistrationConfig();
 
-        [Category("REGISTRATION")]
-        public FastRegistrationConfig HingeReg { get; set; } = new FastRegistrationConfig();
+        //[Category("REGISTRATION")]
+        //public FastRegistrationConfig HingeReg { get; set; } = new FastRegistrationConfig();
         //[Category("REGISTRATION")]
         //public FastRegistrationConfig Hinge2Reg { get; set; } = new FastRegistrationConfig();
 
@@ -60,10 +60,10 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
         //Define registration keys
         internal Dictionary<string, FastRegistrationConfig> RegDict => new Dictionary<string, FastRegistrationConfig> {
             // main registration configs
-            { Global.KEY_BODY, BodyReg},
+            //{ Global.KEY_BODY, BodyReg},
             { Global.KEY_DOOR, DoorReg},
             //{ Global.KEY_DOOR2, DoorReg},
-            { Global.KEY_HINGE, HingeReg},
+            //{ Global.KEY_HINGE, HingeReg},
             //{ Global.KEY_HINGE2, HingeReg},
             { Global.KEY_HANGER, HangerReg},
             { Global.KEY_HOLDER, HolderReg},
@@ -77,9 +77,9 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
             try {
                 //make sure registration is not null
                 // main registration configs
-                BodyReg = BodyReg ?? new FastRegistrationConfig();
+                //BodyReg = BodyReg ?? new FastRegistrationConfig();
                 DoorReg = DoorReg ?? new FastRegistrationConfig();
-                HingeReg = HingeReg ?? new FastRegistrationConfig();
+                //HingeReg = HingeReg ?? new FastRegistrationConfig();
                 //Hinge2Reg = Hinge2Reg ?? new FastRegistrationConfig();
                 HangerReg = HangerReg ?? new FastRegistrationConfig();
                 HolderReg = HolderReg ?? new FastRegistrationConfig();

@@ -35,9 +35,9 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
         //public Property_<int> UFVarIdx { get; } = new Property_<int>(11, "ROBOT", WriteProtectionType.AskForPermission);
         
         public Property_<int> UF_DOOR { get; } = new Property_<int>(10, "ROBOT", WriteProtectionType.AskForPermission);
-        public Property_<int> UF_HINGE { get; } = new Property_<int>(11, "ROBOT", WriteProtectionType.AskForPermission);
+        //public Property_<int> UF_HINGE { get; } = new Property_<int>(11, "ROBOT", WriteProtectionType.AskForPermission);
         public Property_<int> UF_HANGER { get; } = new Property_<int>(12, "ROBOT", WriteProtectionType.AskForPermission);
-        public Property_<int> UF_BODY { get; } = new Property_<int>(13, "ROBOT", WriteProtectionType.AskForPermission);
+       // public Property_<int> UF_BODY { get; } = new Property_<int>(13, "ROBOT", WriteProtectionType.AskForPermission);
         public Property_<int> DataSendTryCount { get; } = new Property_<int>(3, "ROBOT", WriteProtectionType.AskForPermission);
 
         //PROFILERS
@@ -54,8 +54,8 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
     //================================================
     // Define INPUT / OUTPUT /MEMORY BLOCKS
     //================================================
-    public enum OutputPin { START_COMPL,NEXT, BODY_OK,BODY_NG, DOOR_OK, DOOR_NG, HANGER_OK, HANGER_NG, HOLDER_OK, HOLDER_NG, PCRUN, HW_ERR, AUTO } 
-    public enum InputPin { RESET, START, BODY, DOOR1, DOOR2, HANGER, HOLDER, END }
+    public enum OutputPin { START_COMPL,NEXT,  DOOR_OK, DOOR_NG, HANGER_OK, HANGER_NG, HOLDER_OK, HOLDER_NG, PCRUN, HW_ERR, AUTO } 
+    public enum InputPin { RESET, START, DOOR1, DOOR2, HANGER, HOLDER, END }
     public enum PlcBlock { CAR_TYPE, BODY_NO, SEQ_NO, HW_ERRCODE, PCRUN }
 
     //================================================
@@ -90,12 +90,12 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
 
         //registration keys
 
-        public const string KEY_BODY = "body";
+       // public const string KEY_BODY = "body";
 
         public const string KEY_DOOR = "door";
         public const string KEY_DOOR1 = KEY_DOOR + "1";
         public const string KEY_DOOR2 = KEY_DOOR + "2";
-        public const string KEY_HINGE = "hinge";
+        //public const string KEY_HINGE = "hinge";
         //public const string KEY_HINGE2 = "hinge2";
 
         public const string KEY_HANGER = "hanger";
@@ -133,7 +133,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
             ScanDef Scan_S4R1 = new ScanDef($"S4+R1->WC");//행거
 
             ScanActionList = new List<ScanAction> {
-                new ScanAction(KEY_BODY, Scan_S1R1),
+                //new ScanAction(KEY_BODY, Scan_S1R1),
                 new ScanAction(KEY_DOOR1, Scan_S1R1),
                 new ScanAction(KEY_DOOR2, Scan_S1R1),
                 new ScanAction(KEY_HANGER1, Scan_S2R1),
@@ -152,7 +152,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
 
             ScanActionGroups = new List<ScanActionGroup> { 
                 // main scans
-               new ScanActionGroup(name:KEY_BODY,actions:ScanActionDict.GetActionList(KEY_BODY),combine:true),
+               //new ScanActionGroup(name:KEY_BODY,actions:ScanActionDict.GetActionList(KEY_BODY),combine:true),
                 new ScanActionGroup(name:KEY_DOOR,actions:ScanActionDict.GetActionList(KEY_DOOR1,KEY_DOOR2),combine:true),
                 new ScanActionGroup(name:KEY_HANGER, actions:ScanActionDict.GetActionList(KEY_HANGER1,KEY_HANGER2,KEY_HANGER3),combine:true),
                 new ScanActionGroup(name:KEY_HOLDER, actions:ScanActionDict.GetActionList(KEY_HOLDER1,KEY_HOLDER2,KEY_HOLDER3),combine:true),
@@ -165,6 +165,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
     // MAIN WORK FLOW
     //================================================
     public partial class FormMain {
+        /*
         async Task DO_BODY_SCAN()
         {
             bool manual_load = IsManual && ModifierKeys == Keys.Alt;
@@ -291,13 +292,13 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                 LotusAPI.Logger.Trace(ex.StackTrace);
                 if (IsAuto) await Set_NG(signal);
             }
-        }
+        }*/
         async Task DO_DOOR_SCAN(int idx)
         {
             bool manual_load = IsManual && ModifierKeys == Keys.Alt;
             string key = Global.KEY_DOOR;
             string signal = "DOOR"; //just OK,NG
-            string key_hinge = Global.KEY_HINGE;
+            //string key_hinge = Global.KEY_HINGE;
             //string key_hinge2;
             string action_key = idx == 1 ? Global.KEY_DOOR1 : Global.KEY_DOOR2;
 
@@ -381,6 +382,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     r.RegResults[key] = res;
 
                     //align 2 hinges
+                    /*
                     var t3 = Task.Run(delegate { return m.HingeReg.Align(scene: door_scene, initial_matrix: H_door_wc, check_limit: false); });
                     //var t4 = Task.Run(delegate { return m.Hinge2Reg.Align(scene: door_scene, initial_matrix: H_door_wc, check_limit: false); });
                     await Task.WhenAll(t3);//t4
@@ -395,8 +397,8 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     r.Matrices["H_hinge_wc"] = H_hinge_wc;
                     hinge_res.LimitMatrix = H_hinge_cen;
                     hinge_res.CheckLimit();
-                    r.RegResults[key_hinge] = hinge_res;
-
+                    //r.RegResults[key_hinge] = hinge_res;
+                    */
                     
 
                     //______________________________________________________________________________________________________________________________________
@@ -430,15 +432,15 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     // check OK
                     // check OK
                     if (!res.OK) { throw new Exception("Door registration failed!"); }
-                    if (!hinge_res.OK) { throw new Exception("Hinge registration failed!"); }
+                    //if (!hinge_res.OK) { throw new Exception("Hinge registration failed!"); }
 
                     //send to robot
                     if (!await SendRobotShift("R1", H_door_r1, Global.Setting.UF_DOOR)) throw new Exception($"Failed to send DOOR shift to R1 robot!");
-                    if (!await SendRobotShift("R1", H_hinge_r1, Global.Setting.UF_HINGE)) throw new Exception($"Failed to send HINGE1 shift to R1 robot!");
+                    //if (!await SendRobotShift("R1", H_hinge_r1, Global.Setting.UF_HINGE)) throw new Exception($"Failed to send HINGE1 shift to R1 robot!");
                     //if (!await SendRobotShift("R1", H_hinge2_r1, Global.Setting.UF_HINGE + 10)) throw new Exception($"Failed to send HINGE2 shift to R1 robot!");
 
                     if (!await SendRobotShift("R2", H_door_r2, Global.Setting.UF_DOOR)) throw new Exception($"Failed to send DOOR shift to R2 robot!");
-                    if (!await SendRobotShift("R2", H_hinge_r2, Global.Setting.UF_HINGE)) throw new Exception($"Failed to send HINGE1 shift to R2 robot!");
+                    //if (!await SendRobotShift("R2", H_hinge_r2, Global.Setting.UF_HINGE)) throw new Exception($"Failed to send HINGE1 shift to R2 robot!");
                     //if (!await SendRobotShift("R2", H_hinge2_r2, Global.Setting.UF_HINGE + 10)) throw new Exception($"Failed to send HINGE2 shift to R2 robot!");
 
                     //set PLC OK/NG
@@ -1033,7 +1035,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     case InputPin.END: _tq.Enqueue(DO_END); break;
 
                     // main scan signals
-                    case InputPin.BODY: _tq.Enqueue(async () => await DO_BODY_SCAN()); break;
+                    //case InputPin.BODY: _tq.Enqueue(async () => await DO_BODY_SCAN()); break;
                     case InputPin.DOOR1: _tq.Enqueue(async () => await DO_DOOR_SCAN(1)); break;
                     case InputPin.DOOR2: _tq.Enqueue(async () => await DO_DOOR_SCAN(2)); break;
                     case InputPin.HANGER: _tq.Enqueue(async () => await DO_HANGER_SCAN()); break;
@@ -1052,7 +1054,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
         {
             MessageBuilder mb = new MessageBuilder();
             mb.Set("groups", new Json[] {
-                 new Json(){ ["title"]= "BODY", ["actions"] = new Enum[] { InputPin.BODY} },
+                 //new Json(){ ["title"]= "BODY", ["actions"] = new Enum[] { InputPin.BODY} },
                 new Json(){ ["title"]= "DOOR", ["actions"] = new Enum[] { InputPin.DOOR1, InputPin.DOOR2 } },
                 new Json(){ ["title"]= "HANGER", ["actions"] = new Enum[] { InputPin.HANGER}},
                 new Json(){ ["title"]= "HOLDER", ["actions"] = new Enum[] { InputPin.HOLDER} },

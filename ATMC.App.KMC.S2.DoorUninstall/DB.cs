@@ -38,6 +38,19 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     DbEngine.CreateFloatColumn(name:"P3Dist"),
                     DbEngine.CreateFloatColumn(name:"P4Dist"),
                     DbEngine.CreateFloatColumn(name:"SliderDist"),
+
+                    //body
+                    /*
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_FIT"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_OVL"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DX"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DY"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DZ"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DRX"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DRY"),
+                    DbEngine.CreateFloatColumn(name:Global.KEY_BODY + "_DRZ"), 
+                    */
+
                     //door1
                     DbEngine.CreateFloatColumn(name:Global.KEY_DOOR + "_FIT"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_DOOR + "_OVL"),
@@ -59,7 +72,8 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     DbEngine.CreateFloatColumn(name:Global.KEY_DOOR2 + "_DRY"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_DOOR2 + "_DRZ"), 
                      */
-                    //hinge1
+                    //hinge
+                    /*
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_FIT"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_OVL"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_DX"),
@@ -68,6 +82,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_DRX"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_DRY"),
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE + "_DRZ"),
+                    */
                     //hinge2
                     /*
                     DbEngine.CreateFloatColumn(name:Global.KEY_HINGE2 + "_FIT"),

@@ -58,8 +58,26 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                     values["P4Dist"] = (float)P4Dist;
                     values["SliderDist"] = (float)SliderDist;
                 }
-
                 string key = "";
+                /*
+                {
+                    key = Global.KEY_BODY;
+                    RegResults.TryGetValue(key, out var res);
+                    if (res != null)
+                    {
+                        var matrix = res.LimitMatrix ?? res.Matrix;
+                        var pose = new RobotPose(matrix);
+                        values[key + "_FIT"] = (float)res.Fitness;
+                        values[key + "_OVL"] = (float)res.Overlap;
+                        values[key + "_DX"] = (float)pose.X;
+                        values[key + "_DY"] = (float)pose.Y;
+                        values[key + "_DZ"] = (float)pose.Z;
+                        values[key + "_DRX"] = (float)pose.Rx;
+                        values[key + "_DRY"] = (float)pose.Ry;
+                        values[key + "_DRZ"] = (float)pose.Rz;
+                    }
+                }*/
+                
                 //TODO: add shift data (WC shift)
                 //convert to UF shift data if needed
                 {
@@ -95,7 +113,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                         values[key + "_DRY"] = (float)pose.Ry;
                         values[key + "_DRZ"] = (float)pose.Rz;
                     }
-                }
+                }/*
                 {
                     key = Global.KEY_HINGE;
                     RegResults.TryGetValue(key, out var res);
@@ -113,7 +131,7 @@ namespace ATMC.App.KMC.S2.DoorUninstall {
                         values[key + "_DRZ"] = (float)pose.Rz;
                     }
 
-                }
+                }*/
                 /*
                 {
                     key = Global.KEY_HINGE2;
